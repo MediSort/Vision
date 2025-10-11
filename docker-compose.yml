@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  vision:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vision:latest
+    container_name: vision
+    privileged: true
+    network_mode: host
+    volumes:
+      - /dev:/dev
+      - ./config:/ros2_ws/src/vision/config
+      - ./launch:/ros2_ws/src/vision/launch
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    environment:
+      - DISPLAY=${DISPLAY}
+      - ROS_DOMAIN_ID=0
+    command: ros2 run vision streamer_node
+    restart: unless-stopped
+
