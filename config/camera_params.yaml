@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+    # 이미지 해상도
+    width: 640
+    height: 480
+    
+    # 프레임레이트
+    fps: 30
+    
+    # 프레임 ID
+    frame_id: "camera_link"
+    
+    # ROS2 토픽 발행 속도 (Hz)
+    publish_rate: 30.0
+
